@@ -1164,6 +1164,15 @@ void GenerateItems(
 			history->nextNonHistoryEntryId(),
 			PrepareLogMessage(action.vnew_message(), date),
 			MessageFlag::AdminLogEntry);
+		if (changedMedia) {
+			addPart(
+				history->createItem(
+					history->nextNonHistoryEntryId(),
+					PrepareLogMessage(action.vprev_message(), date),
+					MessageFlag::AdminLogEntry),
+				ExtractSentDate(action.vprev_message()),
+				realId);
+		}
 		if (oldValue.text.isEmpty()) {
 			oldValue = PrepareText(
 				QString(),
