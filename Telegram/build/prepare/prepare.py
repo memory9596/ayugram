@@ -62,6 +62,7 @@ usedPrefix = os.path.realpath(os.path.join(libsDir, 'local'))
 optionsList = [
     'skip-release',
     'skip-debug',
+    'skip-dump-syms',
     'build-stackwalk',
     'qt-asserts',
 ]
@@ -329,6 +330,11 @@ def filterByPlatform(commands):
                     continue
             if 'asserts' in scopes:
                 inscope = inscope and 'qt-asserts' in options
+            if 'dumpsyms' in scopes:
+                if 'skip-dump-syms' in options:
+                    inscope = False
+                elif len(scopes) == 1:
+                    continue
             skip = inscope if m.group(1) == '!' else not inscope
         elif not skip and not re.match(r'\s*#', command):
             if m and m.group(2) == 'version':
@@ -1578,6 +1584,7 @@ win_debug:
     ninja -C out/Debug%FolderPostfix% common crash_generation_client exception_handler
 win_release:
     ninja -C out/Release%FolderPostfix% common crash_generation_client exception_handler
+win32_win64_release_dumpsyms:
     cd tools\\windows\\dump_syms
     gyp dump_syms.gyp --format=msvs
     # dump_syms requires ATL; not used by Telegram.

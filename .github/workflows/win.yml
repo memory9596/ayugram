@@ -200,7 +200,7 @@ jobs:
         run: |
           set CARGO_INCREMENTAL=0
           cd %TBUILD%
-          %REPO_NAME%\Telegram\build\prepare\win.bat silent skip-debug
+          %REPO_NAME%\Telegram\build\prepare\win.bat silent skip-debug skip-dump-syms
 
       - &configuration
         name: Read configuration matrix.
